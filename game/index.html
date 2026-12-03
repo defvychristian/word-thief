@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Word Thief — Steal Words, Catch the Wanted Word</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="app">
+  <!-- Title screen -->
+  <section id="screen-title" class="screen">
+    <div class="logo">🕵️ WORD THIEF</div>
+    <p class="tagline">Steal words off the grid. Wanted words pay triple.</p>
+    <p class="tagline-sub">A word game in 3 rounds × 90 seconds.</p>
+    <button id="btn-start" class="big-btn">START THE HEIST</button>
+    <button id="btn-howto-title" class="ghost-btn">HOW TO PLAY</button>
+    <p class="foot">Trace words with mouse or keyboard. No network, no account.</p>
+  </section>
+
+  <!-- How-to screen -->
+  <section id="screen-howto" class="screen hidden">
+    <h1>HOW TO PLAY</h1>
+    <ol class="rules">
+      <li><b>Trace a word</b> — drag across neighbouring tiles (or type it). Min 3 letters.</li>
+      <li><b>Steal it</b> — its tiles vanish, letters drop, fresh letters fall in.</li>
+      <li><b>WANTED pays triple</b> — steal the exact word on the poster for 3× + a CAUGHT! stamp.</li>
+      <li><b>Combos pay</b> — steal 2 words in a row for ×2, 3+ for ×3. A miss breaks the combo and costs 5 seconds.</li>
+      <li><b>3 rounds × 90 seconds.</b> Beat the par: 400 / 600 / 800.</li>
+    </ol>
+    <p class="controls">Mouse: drag tiles, release to steal · click tiles to build a word · Esc cancels<br>Keyboard: type letters + Enter to steal · Backspace undoes · Esc cancels</p>
+    <button id="btn-play" class="big-btn">PLAY</button>
+  </section>
+
+  <!-- Game screen -->
+  <section id="screen-game" class="screen hidden">
+    <header class="hud">
+      <div class="hud-box"><span class="hud-label">SCORE</span><span id="hud-score" class="hud-value">0</span></div>
+      <div class="hud-box"><span class="hud-label">ROUND</span><span id="hud-round" class="hud-value">1 / 3</span></div>
+      <div class="hud-box"><span class="hud-label">TIME</span><span id="hud-time" class="hud-value">1:30</span></div>
+      <div class="hud-box"><span class="hud-label">PAR</span><span id="hud-par" class="hud-value">400</span></div>
+    </header>
+    <div id="timer-bar"><div id="timer-fill"></div></div>
+    <div id="wanted" class="wanted">
+      <div class="wanted-stamp">WANTED</div>
+      <div class="wanted-word" id="wanted-word">THIEF</div>
+      <div class="wanted-bounty" id="wanted-bounty">PAYS 3×</div>
+    </div>
+    <div id="combo" class="combo">COMBO ×1</div>
+    <div id="board" class="board"></div>
+    <div id="current-word" class="current-word">&nbsp;</div>
+    <div id="float-layer"></div>
+    <div id="caught" class="caught hidden">CAUGHT!</div>
+    <div id="confetti"></div>
+    <div class="game-buttons">
+      <button id="btn-submit">STEAL ⏎</button>
+      <button id="btn-clear">CLEAR</button>
+      <button id="btn-pause">PAUSE</button>
+      <button id="btn-restart">RESTART</button>
+      <button id="btn-sound">SOUND: ON</button>
+    </div>
+  </section>
+
+  <!-- Round break -->
+  <section id="screen-break" class="screen hidden">
+    <h1 id="break-title">ROUND 1 DONE</h1>
+    <p id="break-score" class="big-stat">0</p>
+    <p id="break-best">Best word: —</p>
+    <p id="break-wanted">Wanted: —</p>
+    <p id="break-par">Par 400: —</p>
+    <button id="btn-next-round" class="big-btn">NEXT ROUND</button>
+  </section>
+
+  <!-- End screen -->
+  <section id="screen-end" class="screen hidden">
+    <h1>HEIST COMPLETE</h1>
+    <p class="big-stat" id="end-total">0</p>
+    <div class="end-stats">
+      <p id="end-best">Best word: —</p>
+      <p id="end-stolen">Words stolen: 0</p>
+      <p id="end-wanted">Wanted caught: 0 / 3</p>
+      <p id="end-par">Pars beaten: 0 / 3</p>
+    </div>
+    <button id="btn-again" class="big-btn">STEAL AGAIN</button>
+  </section>
+
+  <div id="paused" class="paused hidden">PAUSED — press P or PAUSE to resume</div>
+</div>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>
